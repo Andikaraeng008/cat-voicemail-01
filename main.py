@@ -1,0 +1,18 @@
+"""Funniest Cat Voicemail Greeting — one-line entry.
+
+Writes the cat's voicemail greeting to the grader's output file.
+The line is one greeting (120 characters at most), spoken in the cat's
+own voice, with the punchline in its final words.
+"""
+import os
+
+LINE = "Hi, you've reached Mittens. I'm busy knocking your grandmother's vase off the shelf. Leave a message. I won't listen."
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+if __name__ == "__main__":
+    main()
